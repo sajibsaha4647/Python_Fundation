@@ -1,5 +1,6 @@
 # ==========Lesson 10: OOP, object-oriented programming
 from abc import ABC,abstractmethod 
+import json
 
 # ===== 1. Class and object =====
 class Student:
@@ -149,3 +150,17 @@ print("Distance:", Point.distance(p1, p2))
 # Build a small Library system:
 # - Book class (title, author, is_borrowed)
 # - Library class with add_book, borrow_book, return_book and show_books
+
+FILE = "students.json"
+
+def load():
+    try:
+        with open(FILE) as f:
+            return json.load(f)
+    except FileExistsError:
+        return {}
+
+
+def save(data):
+    with open(FILE, "w") as f:
+        json.dump(data, f, indent=2)
